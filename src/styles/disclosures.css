@@ -1,0 +1,233 @@
+.disclosure {
+  position: relative;
+  width: fit-content;
+}
+.disclosure-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.3rem;
+  color: var(--color-action);
+  font-size: 0.9375rem;
+  font-weight: 500;
+  min-height: 2.5rem;
+  border-radius: 0.5rem;
+  transition:
+    color 120ms,
+    background-color 120ms,
+    border-color 120ms;
+}
+.disclosure-toggle svg:last-child {
+  transition: transform 150ms;
+}
+.disclosure-toggle[aria-expanded='true'] svg:last-child {
+  transform: rotate(180deg);
+}
+.disclosure--demo {
+  justify-self: end;
+}
+.disclosure--demo .disclosure-toggle {
+  border: 1px solid #b5c9c3;
+  min-height: 2.25rem;
+  padding-inline: 0.75rem;
+  gap: 0.5rem;
+  font-size: 0.875rem;
+  font-weight: 400;
+  color: var(--color-muted);
+}
+.disclosure--stages {
+  position: static;
+}
+.disclosure--stages .disclosure-toggle {
+  margin-block: -0.3125rem;
+}
+.flyout {
+  --space: 1.125rem;
+  top: calc(100% + 0.5rem);
+  right: 0;
+  z-index: 5;
+  position: absolute;
+  background-color: white;
+  color: var(--color-ink);
+  border: 1px solid var(--color-rule);
+  border-radius: 1rem;
+  padding: 0 var(--space) var(--space);
+  width: min(22rem, 100vw - 2rem);
+  max-height: min(32rem, 72dvh);
+  overflow: auto;
+  overscroll-behavior: contain;
+  box-shadow:
+    0 12px 32px rgb(19 46 48 / 0.13),
+    0 2px 6px rgb(19 46 48 / 0.05);
+  font-size: 0.9375rem;
+  animation: reveal 160ms ease-out;
+}
+.disclosure--stages .flyout {
+  top: 3.25rem;
+  right: 1rem;
+  max-width: calc(100% - 2rem);
+}
+.disclosure--demo .flyout {
+  width: min(23.5rem, 100vw - 2rem);
+  padding-bottom: 0.5rem;
+}
+.flyout-head {
+  position: sticky;
+  top: 0;
+  background: white;
+  z-index: 1;
+  padding-block: 0.4375rem;
+  border-bottom: 1px solid var(--color-rule);
+  margin-bottom: 0.875rem;
+}
+.close-button {
+  margin-right: -0.625rem;
+  width: 2.5rem;
+  min-width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 0.625rem;
+  color: var(--color-action);
+}
+.payer-details {
+  overflow-wrap: anywhere;
+}
+.payer-details dl {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.5rem 1.5rem;
+  margin-block: 1rem;
+}
+.payer-details dt {
+  color: var(--color-muted);
+}
+.flyout-note {
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--color-rule);
+  color: var(--color-muted);
+  font-size: 0.875rem;
+}
+.scenario-list {
+  margin: -0.375rem -0.625rem 0;
+  display: grid;
+  gap: 0.25rem;
+}
+.scenario-list button {
+  display: grid;
+  grid-template-columns: 1rem 1fr 1.125rem;
+  align-items: center;
+  width: 100%;
+  padding: 0.75rem 0.625rem;
+  text-align: left;
+  gap: 0.625rem;
+  border-radius: 0.625rem;
+  transition: background-color 120ms;
+  scroll-margin-top: 4rem;
+}
+.scenario-list button[aria-pressed='true'] {
+  background-color: var(--color-mint);
+}
+.scenario-list svg {
+  color: var(--color-action);
+}
+.timeline {
+  display: grid;
+  gap: 1rem;
+}
+.timeline li {
+  display: flex;
+  align-items: start;
+  gap: 0.75rem;
+}
+.step-caption {
+  font-size: 0.8125rem;
+  color: var(--color-muted);
+  margin-bottom: 0.125rem;
+}
+.step-index {
+  display: grid;
+  place-items: center;
+  flex: 0 0 1.625rem;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  font-size: 0.875rem;
+  color: var(--color-action);
+  background-color: var(--color-paper);
+}
+.timeline [aria-current] .step-index {
+  color: white;
+  background: var(--color-action);
+}
+.timeline [aria-current] .step-caption {
+  color: var(--color-action);
+  font-weight: 500;
+}
+.timeline-note {
+  margin-top: 1rem;
+}
+@media (hover: hover) {
+  .disclosure-toggle:hover {
+    color: #052f2d;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .disclosure--demo button.disclosure-toggle:hover {
+    text-decoration: none;
+    background: var(--color-mint);
+    border-color: #86aca1;
+  }
+  .close-button:hover,
+  .scenario-list button[aria-pressed='false']:hover {
+    background: var(--color-paper);
+  }
+}
+@media (max-width: 56rem) {
+  .disclosure--payer {
+    grid-area: details;
+    justify-self: end;
+  }
+  .disclosure--demo {
+    grid-area: demo;
+  }
+  .disclosure-toggle {
+    font-size: 0.875rem;
+    min-height: 2.75rem;
+  }
+  .disclosure--stages .disclosure-toggle {
+    margin-block: -0.625rem;
+  }
+  .disclosure--demo .disclosure-toggle {
+    min-height: 2.75rem;
+    padding: 0;
+    border: 0;
+    gap: 0.3rem;
+  }
+  .demo-long,
+  .disclosure--demo .disclosure-toggle svg:first-child {
+    display: none;
+  }
+  .disclosure--stages .flyout {
+    top: 3rem;
+    right: 0;
+    max-width: 100%;
+  }
+  .flyout {
+    top: 100%;
+    --space: 1rem;
+  }
+}
+@media (max-width: 23.75rem) {
+  .flyout,
+  .disclosure--demo .flyout {
+    width: min(22rem, 100vw - 1.5rem);
+  }
+}
+@keyframes reveal {
+  from {
+    opacity: 0;
+    transform: translateY(-3px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

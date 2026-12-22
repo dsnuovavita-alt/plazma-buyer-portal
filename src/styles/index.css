@@ -1,0 +1,137 @@
+@import 'tailwindcss';
+@import './disclosures.css';
+@import './summary.css';
+@import './products.css';
+
+@theme {
+  --font-sans: 'Rubik Variable', Arial, sans-serif;
+  --color-paper: #f3f7f5;
+  --color-ink: #132e30;
+  --color-muted: #4a6363;
+  --color-secondary: #365857;
+  --color-action: #0d645d;
+  --color-mint: #ddefe8;
+  --color-rule: #d4e1dd;
+  --color-selected: #ccebe0;
+  --color-petrol: #123d3d;
+  --color-lime: #c7f879;
+}
+
+@layer base {
+  body {
+    min-block-size: 100dvh;
+    color: var(--color-ink);
+    background-color: var(--color-paper);
+    font-family: var(--font-sans);
+    font-synthesis: none;
+    -webkit-font-smoothing: antialiased;
+    line-height: 1.4;
+  }
+  button,
+  a {
+    cursor: pointer;
+    touch-action: manipulation;
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-action);
+    outline-offset: 3px;
+  }
+  ::selection {
+    background-color: #b1e2d4;
+    color: #123d3d;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation: none !important;
+      transition: none !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+.portal {
+  width: min(77.5rem, 100% - 4rem);
+  margin-inline: auto;
+  padding-bottom: 2.25rem;
+}
+
+.section-title {
+  font-size: 1.4375rem;
+  font-weight: 600;
+  line-height: 1.875rem;
+  letter-spacing: -0.025rem;
+}
+
+.order-header {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto auto auto 1fr;
+  align-items: center;
+  min-height: 4.875rem;
+  padding: 0.625rem 0;
+}
+.order-header h1 {
+  font-size: 1.75rem;
+  line-height: 1.22;
+  letter-spacing: -0.0375rem;
+}
+.payer-name {
+  line-height: 1.75rem;
+  margin-inline: 1.875rem 2.75rem;
+  border-left: 1.5px solid #a9c3bb;
+  padding-left: 1.375rem;
+}
+@media (max-width: 62rem) {
+  .portal {
+    width: calc(100% - 2rem);
+  }
+  .payer-name {
+    margin-inline: 1rem 1.5rem;
+    padding-left: 1rem;
+  }
+}
+@media (max-width: 56rem) {
+  .order-header {
+    grid-template-columns: minmax(0, 1fr) max-content;
+    grid-template-areas: 'title demo' 'name details';
+    padding: 0.25rem 0;
+    column-gap: 0.5rem;
+  }
+  .order-header h1 {
+    grid-area: title;
+    font-size: 1.375rem;
+    letter-spacing: -0.028rem;
+  }
+  .payer-name {
+    grid-area: name;
+    margin: 0;
+    padding: 0;
+    border: none;
+    font-size: 0.90625rem;
+    line-height: 1.25rem;
+  }
+  .section-title {
+    font-size: 1.3125rem;
+    letter-spacing: -0.019rem;
+  }
+}
+@media (max-width: 23.75rem) {
+  .portal {
+    width: calc(100% - 1.5rem);
+  }
+  .payer-name {
+    font-size: 0.875rem;
+  }
+  .order-header h1 {
+    font-size: 1.25rem;
+  }
+}
+@media (max-width: 19.5rem) {
+  .order-header {
+    grid-template-columns: 1fr;
+    grid-template-areas: 'title' 'name' 'details' 'demo';
+    row-gap: 0.3rem;
+  }
+}
